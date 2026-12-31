@@ -1,0 +1,9 @@
+name: Pull request
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
