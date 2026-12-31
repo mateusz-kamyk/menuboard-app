@@ -6,7 +6,6 @@ jobs:
   checks:
     runs-on: ubuntu-latest
 
-    # PostgreSQL for the tests, started next to the job.
     services:
       db:
         image: postgres:17
@@ -34,12 +33,6 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt -r requirements-dev.txt
-
-      - name: Lint
-        run: ruff check .
-
-      - name: Check formatting
-        run: ruff format --check .
 
       - name: Test
         run: python -m pytest

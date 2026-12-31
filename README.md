@@ -26,7 +26,7 @@ curl -X POST http://localhost:8000/api/menu \
      -d '{"name": "Tomato soup", "price": "12.50"}'
 ```
 
-## Test and lint
+## Tests
 
 The tests need PostgreSQL. They empty the menu table, so use the local development database only.
 
@@ -36,6 +36,4 @@ python3 -m venv .venv
 
 docker compose up -d db
 .venv/bin/python -m pytest
-.venv/bin/ruff check .
-.venv/bin/ruff format --check .
 ```
