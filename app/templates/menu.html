@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="30">
+  <title>Menu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 4vh 6vw;
+      background: #111;
+      color: #f5f5f5;
+      font-family: "DejaVu Sans", sans-serif;
+    }
+    h1 {
+      font-size: 8vh;
+      margin: 0 0 4vh;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 5vh;
+    }
+    td {
+      padding: 1.5vh 0;
+      border-bottom: 1px solid #444;
+    }
+    .price {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .empty {
+      font-size: 5vh;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+  <h1>Menu</h1>
+  {% if items %}
+  <table>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.name }}</td>
+      <td class="price">{{ "%.2f"|format(item.price) }} PLN</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p class="empty">The menu is empty.</p>
+  {% endif %}
+</body>
+</html>

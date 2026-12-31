@@ -1,0 +1,48 @@
+name: CI
+
+on: push
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+
+    # PostgreSQL for the tests, started next to the job.
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: menuboard
+          POSTGRES_PASSWORD: menuboard
+          POSTGRES_DB: menuboard
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U menuboard"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 15
+
+    env:
+      DATABASE_URL: postgresql://menuboard:menuboard@localhost:5432/menuboard
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Check formatting
+        run: ruff format --check .
+
+      - name: Test
+        run: python -m pytest
+
+      - name: Build the Docker image
+        run: docker build -t menuboard-app .
