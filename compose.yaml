@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    image: ghcr.io/mateusz-kamyk/menuboard-app:latest
     ports:
       - "8000:8000"
     environment:
